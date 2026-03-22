@@ -33,6 +33,7 @@ services:
       DB_NAME: pongML_db
       DB_USER: postgres
       DB_PASSWORD: postgres
+      SECRET_KEY: ${SECRET_KEY:-changeme-in-production}
 
   frontend:
     build:

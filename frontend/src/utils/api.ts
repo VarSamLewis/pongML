@@ -2,10 +2,19 @@ import { FrameData, GameDataSubmission } from '../game/types';
 
 const BACKEND_URL = 'http://localhost:3001';
 
+function getToken(): string | null {
+  return localStorage.getItem('token');
+}
+
 export async function submitGameData(
   frames: FrameData[],
   date: string
 ): Promise<void> {
+  const token = getToken();
+  if (!token) {
+    throw new Error('Not authenticated');
+  }
+
   const data: GameDataSubmission = {
     frames,
     date,
@@ -15,6 +24,7 @@ export async function submitGameData(
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
     },
     body: JSON.stringify(data),
   });

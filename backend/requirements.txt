@@ -2,3 +2,8 @@ psycopg2-binary
 fastapi
 pydantic
 uvicorn
+fastapi-users
+passlib[bcrypt]
+python-jose[cryptography]
+itsdangerous
+bcrypt
