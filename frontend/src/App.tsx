@@ -1,3 +1,4 @@
+import React from "react";
 import { PongGame } from "./components/PongGame";
 import "./index.css";
 

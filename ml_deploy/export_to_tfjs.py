@@ -1,13 +1,14 @@
 import torch
-import torch.nn as nn
 from stable_baselines3 import PPO
 import json
 import numpy as np
 import argparse
 import os
 
-class SimpleActionNet(nn.Module):
+
+class SimpleActionNet(torch.nn.Module):
     """Wrapper to extract just the action network from PPO policy."""
+
     def __init__(self, ppo_model):
         super().__init__()
         self.policy = ppo_model.policy
@@ -18,6 +19,7 @@ class SimpleActionNet(nn.Module):
         latent_pi = self.policy.mlp_extractor.forward_actor(features)
         action_logits = self.policy.action_net(latent_pi)
         return action_logits
+
 
 def export_to_tfjs(model_path="pong_agent", output_dir="tfjs_model"):
     """Export PPO model to TensorFlow.js format."""
@@ -44,9 +46,7 @@ def export_to_tfjs(model_path="pong_agent", output_dir="tfjs_model"):
         "input_shape": [8],
         "output_shape": [3],
         "weights": weights,
-        "architecture": {
-            "layers": []
-        }
+        "architecture": {"layers": []},
     }
 
     # Save as JSON
@@ -67,6 +67,7 @@ def export_to_tfjs(model_path="pong_agent", output_dir="tfjs_model"):
         expected = simple_model(test_input)
     print(f"  Expected output: {expected.numpy()}")
 
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Export PPO model to TensorFlow.js format",
@@ -76,20 +77,21 @@ Examples:
   python export_to_tfjs.py ../ml_training/pong_agent
   python export_to_tfjs.py path/to/model --output custom_output
   python export_to_tfjs.py ../ml_training/pong_agent_post
-        """
+        """,
     )
 
     parser.add_argument(
         "model_path",
         nargs="?",
         default="../ml_training/pong_agent",
-        help="Path to the PPO model file (without .zip extension). Default: ../ml_training/pong_agent"
+        help="Path to the PPO model file (without .zip extension). Default: ../ml_training/pong_agent",
     )
 
     parser.add_argument(
-        "-o", "--output",
+        "-o",
+        "--output",
         default="tfjs_model",
-        help="Output directory for the TFJS model. Default: tfjs_model"
+        help="Output directory for the TFJS model. Default: tfjs_model",
     )
 
     args = parser.parse_args()
