@@ -1,6 +1,5 @@
 import { FrameData, GameDataSubmission } from '../game/types';
 
-// Backend URL - change this if your backend runs on a different port
 const BACKEND_URL = 'http://localhost:3001';
 
 export async function submitGameData(
