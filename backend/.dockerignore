@@ -1,0 +1,7 @@
+__pycache__
+*.pyc
+.env
+.env.*
+*.md
+README*
+.ruff_cache

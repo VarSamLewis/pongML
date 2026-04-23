@@ -1,0 +1,10 @@
+.git
+*.md
+README*
+.env
+.env.*
+__pycache__
+*.pyc
+.ruff_cache
+*.zip
+pong_agent

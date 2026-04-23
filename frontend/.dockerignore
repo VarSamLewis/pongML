@@ -1,0 +1,9 @@
+node_modules
+.git
+.env
+.env.*
+*.md
+README*
+*.zip
+.bun.lock
+.ruff_cache

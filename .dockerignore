@@ -1,0 +1,8 @@
+.git
+.gitignore
+.ruff_cache
+*.md
+README*
+LICENSE
+.env
+.env.*
